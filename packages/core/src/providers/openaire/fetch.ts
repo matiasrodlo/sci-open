@@ -5,7 +5,11 @@ import type { OpenAireParams } from './translate';
 /** The only I/O in this provider. */
 
 /**
- * The Graph API, not the legacy `/search/publications` endpoint.
+ * The Graph API, not the legacy `/search/publications` endpoint. Version 3:
+ * by 2026-12-25 version 1 was gone, answering every request with HTTP 405 "No
+ * static resource v1/researchProducts", and OpenAIRE's own description of
+ * version 2 calls it deprecated and due for removal. 2 and 3 answered the same
+ * papers in the same order that day; what differs is in `translate.ts`.
  *
  * Both answer from the same graph, and the legacy one was too heavy to read at
  * the orchestrator's depth inside its budget. Measured 2026-09-25 on
@@ -24,7 +28,7 @@ import type { OpenAireParams } from './translate';
  * Same 606 matches from each, and the same 600 ids in the read, so a paper id
  * handed out by either — `openaire:doi_dedup___::…` — names the same record.
  */
-const DEFAULT_BASE_URL = 'https://api.openaire.eu/graph/v1';
+const DEFAULT_BASE_URL = 'https://api.openaire.eu/graph/v3';
 
 export class OpenAireUnavailableError extends Error {
   /** The HTTP status, when the failure was one. The fan-out reads it to tell a refused query from a failed one. */
@@ -100,7 +104,7 @@ export async function fetchPage(
 
   const client = getPooledClient(baseUrl);
 
-  const response = await client.get<OpenAirePayload>('/researchProducts', {
+  const response = await client.get<OpenAirePayload>('/research-products', {
     params: {
       ...params,
       ...orderOf(params, sort, now),
@@ -142,7 +146,7 @@ export async function fetchProduct(
   const client = getPooledClient(baseUrl);
 
   const response = await client.get<unknown>(
-    `/researchProducts/${encodeURIComponent(id)}`,
+    `/research-products/${encodeURIComponent(id)}`,
     requestConfig(options)
   );
 

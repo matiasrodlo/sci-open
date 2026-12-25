@@ -69,7 +69,7 @@ export type LookupOptions = Omit<FetchOptions, 'pageSize' | 'offset'> & { now?: 
 /**
  * One paper by its OpenAIRE id.
  *
- * `GET /researchProducts/{id}` on the Graph API; an unknown id is a 404, which
+ * `GET /research-products/{id}` on the Graph API; an unknown id is a 404, which
  * `fetchProduct` answers as `null`. The legacy endpoint needed
  * `openairePublicationID`, whose query expansion also matched on
  * `resultdupid`, so a deduplicated sibling could come back under a different

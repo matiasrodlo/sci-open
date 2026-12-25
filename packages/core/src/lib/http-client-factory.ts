@@ -115,7 +115,7 @@ const clients = new Map<string, AxiosInstance>();
  * pool.
  *
  * Keyed by the full base URL, not just the origin. Several services live
- * under a path (NCBI's /entrez/eutils, OpenAIRE's /graph/v1), and normalizing
+ * under a path (NCBI's /entrez/eutils, OpenAIRE's /graph/v3), and normalizing
  * that away made axios resolve every request against the bare host — a silent
  * 404 on each call.
  */

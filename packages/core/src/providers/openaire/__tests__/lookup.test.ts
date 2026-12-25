@@ -1,11 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const { get } = vi.hoisted(() => ({ get: vi.fn() }));
+const { get, getPooledClient } = vi.hoisted(() => {
+  const get = vi.fn();
+  return { get, getPooledClient: vi.fn((_baseUrl: string) => ({ get })) };
+});
 // The pooled client is half of what is under test: its
 // `validateStatus: status < 500` means a 404 and a 429 both *resolve*, so the
 // status is read from the response rather than caught. Every response below is
 // resolved, exactly as the real factory delivers them.
-vi.mock('../../../lib/http-client-factory', () => ({ getPooledClient: () => ({ get }) }));
+vi.mock('../../../lib/http-client-factory', () => ({ getPooledClient }));
 
 import { fetchPage, lookup } from '../index';
 
@@ -31,7 +34,7 @@ describe('lookup', () => {
 
     await lookup(ID, options);
 
-    expect(get.mock.calls[0]![0]).toBe(`/researchProducts/${encodeURIComponent(ID)}`);
+    expect(get.mock.calls[0]![0]).toBe(`/research-products/${encodeURIComponent(ID)}`);
   });
 
   it('returns the record when its own id is the one asked for', async () => {
@@ -61,6 +64,18 @@ describe('lookup', () => {
     get.mockResolvedValue({ status: 429, data: {} });
 
     await expect(lookup(ID, options)).rejects.toThrow('HTTP 429');
+  });
+});
+
+describe('fetchPage', () => {
+  it('asks version 3 by its own path', async () => {
+    // Version 1 was shut down, and answers every path with HTTP 405.
+    get.mockResolvedValue({ status: 200, data: { header: { numFound: 0 }, results: [] } });
+
+    await fetchPage({ type: 'publication', search: 'x' }, { ...options, pageSize: 10, offset: 0 });
+
+    expect(getPooledClient).toHaveBeenLastCalledWith('https://api.openaire.eu/graph/v3');
+    expect(get.mock.calls[0]![0]).toBe('/research-products');
   });
 });
 

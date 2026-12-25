@@ -14,11 +14,21 @@ describe('toParams', () => {
   it('sends a DOI through the pid parameter, not the free text', () => {
     // As free text a DOI is words, and matches every record that mentions its
     // prefix. `pid` is an exact match on the identifier.
-    expect(toParams(query({ doi: '10.1/x' })).pid).toBe('10.1/x');
+    expect(toParams(query({ doi: '10.1/x' })).pid).toBe('"10.1/x"');
+  });
+
+  it('quotes the DOI, whose parentheses are syntax to version 3', () => {
+    // Bare, this one matched nothing live, and its record once quoted.
+    expect(toParams(query({ doi: '10.1061/(asce)me.1943-5479.0001063' })).pid)
+      .toBe('"10.1061/(asce)me.1943-5479.0001063"');
+  });
+
+  it('drops a quote inside a DOI, which would end the quoted value early', () => {
+    expect(toParams(query({ doi: '10.1/x"y' })).pid).toBe('"10.1/xy"');
   });
 
   it('asks for publications only', () => {
-    // `researchProducts` also holds datasets, software and "other"; the legacy
+    // `research-products` also holds datasets, software and "other"; the legacy
     // `/publications` endpoint did not.
     expect(toParams(query({ terms: ['x'] })).type).toBe('publication');
     expect(toParams(query({ doi: '10.1/x' })).type).toBe('publication');
@@ -37,8 +47,8 @@ describe('toParams', () => {
   });
 
   it('asks for open access only when told to', () => {
-    expect(toParams(query({ terms: ['x'] }), { openAccessOnly: true }).bestOpenAccessRightLabel).toBe('OPEN');
-    expect(toParams(query({ terms: ['x'] })).bestOpenAccessRightLabel).toBeUndefined();
+    expect(toParams(query({ terms: ['x'] }), { openAccessOnly: true }).accessRightLabel).toBe('"Open Access"');
+    expect(toParams(query({ terms: ['x'] })).accessRightLabel).toBeUndefined();
   });
 });
 
@@ -61,14 +71,14 @@ describe('translate — the cache key', () => {
     const q = query({ terms: ['crispr'], years: { from: 2022 } });
     expect(translate(q, { openAccessOnly: true })).toBe(translate(q, { openAccessOnly: true }));
     expect(translate(q, { openAccessOnly: true }))
-      .toBe('bestOpenAccessRightLabel=OPEN&fromPublicationDate=2022-01-01&search=crispr');
+      .toBe('accessRightLabel="Open Access"&fromPublicationDate=2022-01-01&search=crispr');
   });
 });
 
 describe('toParams — a DOI is not free text', () => {
   it('uses the pid parameter rather than search', () => {
     const params = toParams(query({ doi: '10.1101/2025.10.27.684732' }));
-    expect(params.pid).toBe('10.1101/2025.10.27.684732');
+    expect(params.pid).toBe('"10.1101/2025.10.27.684732"');
     expect(params.search).toBeUndefined();
   });
 
@@ -78,7 +88,7 @@ describe('toParams — a DOI is not free text', () => {
 
   it('still applies the access and date bounds to a DOI lookup', () => {
     const params = toParams(query({ doi: '10.1101/x', years: { from: 2022 } }), { openAccessOnly: true });
-    expect(params.bestOpenAccessRightLabel).toBe('OPEN');
+    expect(params.accessRightLabel).toBe('"Open Access"');
     expect(params.fromPublicationDate).toBe('2022-01-01');
   });
 });

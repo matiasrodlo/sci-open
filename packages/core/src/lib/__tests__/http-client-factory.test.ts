@@ -5,7 +5,7 @@ import type { AxiosInstance } from 'axios';
 import { createPooledClient, getPooledClient, MAX_RESPONSE_BYTES, type PooledClientOptions } from '../http-client-factory';
 
 // A base URL with a path: several services live under one — NCBI's
-// `/entrez/eutils`, OpenAIRE's `/graph/v1`, CORE's `/v3`.
+// `/entrez/eutils`, OpenAIRE's `/graph/v3`, CORE's `/v3`.
 const WITH_PATH = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils';
 
 let built: AxiosInstance[] = [];

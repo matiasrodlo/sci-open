@@ -95,8 +95,8 @@ async function main() {
   });
 
   await record('openaire', async () => {
-    const r = await axios.get('https://api.openaire.eu/graph/v1/researchProducts', {
-      params: { search: QUERY, type: 'publication', bestOpenAccessRightLabel: 'OPEN', pageSize: 3, page: 1 },
+    const r = await axios.get('https://api.openaire.eu/graph/v3/research-products', {
+      params: { search: QUERY, type: 'publication', accessRightLabel: '"Open Access"', pageSize: 3, page: 1 },
       headers: { 'User-Agent': UA }, timeout: 30000
     });
     write('openaire.json', { ...r.data, results: r.data.results.slice(0, 3) });

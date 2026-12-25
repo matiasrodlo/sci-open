@@ -1,8 +1,8 @@
 {
   "header": {
-    "numFound": 17644,
-    "maxScore": 16.32268,
-    "queryTime": 245,
+    "numFound": 18786,
+    "maxScore": 16.326248,
+    "queryTime": 335,
     "page": 1,
     "pageSize": 3
   },
@@ -10,6 +10,7 @@
     {
       "authors": [
         {
+          "id": "orcid_______::77ff263d1fc49f27f76fae822ab578e7",
           "fullName": "Youmin Zhu",
           "name": "Youmin",
           "surname": "Zhu",
@@ -25,6 +26,7 @@
       ],
       "openAccessColor": "hybrid",
       "publiclyFunded": false,
+      "eoscIfGuidelines": null,
       "type": "publication",
       "language": {
         "code": "eng",
@@ -41,43 +43,8 @@
         },
         {
           "subject": {
-            "scheme": "keyword",
-            "value": "Gene Editing"
-          },
-          "provenance": null
-        },
-        {
-          "subject": {
-            "scheme": "keyword",
-            "value": "Humans"
-          },
-          "provenance": null
-        },
-        {
-          "subject": {
-            "scheme": "keyword",
-            "value": "Clustered Regularly Interspaced Short Palindromic Repeats"
-          },
-          "provenance": null
-        },
-        {
-          "subject": {
-            "scheme": "keyword",
-            "value": "CRISPR-Cas Systems"
-          },
-          "provenance": null
-        },
-        {
-          "subject": {
             "scheme": "FOS",
             "value": "01 natural sciences"
-          },
-          "provenance": null
-        },
-        {
-          "subject": {
-            "scheme": "keyword",
-            "value": "Enzymes"
           },
           "provenance": null
         }
@@ -144,16 +111,29 @@
       "lastUpdateTimeStamp": null,
       "indicators": {
         "citationImpact": {
-          "citationCount": 0,
-          "influence": 2.1746283e-9,
-          "popularity": 2.6085654e-9,
-          "impulse": 0,
+          "citationCount": 2,
+          "influence": 2.1403e-9,
+          "popularity": 3.6557841e-9,
+          "impulse": 2,
           "citationClass": "C5",
           "influenceClass": "C5",
           "impulseClass": "C5",
-          "popularityClass": "C5"
+          "popularityClass": "C4"
         }
       },
+      "projects": null,
+      "organizations": null,
+      "communities": null,
+      "collectedFrom": [
+        {
+          "key": "openaire____::081b82f96300b6a6e3d282bad31cb6e2",
+          "value": "Crossref"
+        },
+        {
+          "key": "opendoar____::8b6dd7db9af49e67306feb59a8bdc52c",
+          "value": "Europe PubMed Central"
+        }
+      ],
       "instances": [
         {
           "pids": [
@@ -163,12 +143,26 @@
             }
           ],
           "license": "CC BY NC ND",
+          "accessRight": {
+            "code": "c_abf2",
+            "label": "OPEN",
+            "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+            "openAccessRoute": "hybrid"
+          },
           "type": "Article",
           "urls": [
             "https://doi.org/10.1016/j.enzmictec.2025.110799"
           ],
           "publicationDate": "2026-04-01",
-          "refereed": "peerReviewed"
+          "refereed": "peerReviewed",
+          "hostedBy": {
+            "key": "issn___print::51e3722b8da8bf091bbf4b766b7552c9",
+            "value": "Enzyme and Microbial Technology"
+          },
+          "collectedFrom": {
+            "key": "openaire____::081b82f96300b6a6e3d282bad31cb6e2",
+            "value": "Crossref"
+          }
         },
         {
           "pids": [
@@ -187,16 +181,26 @@
           "urls": [
             "https://pubmed.ncbi.nlm.nih.gov/41442816"
           ],
-          "publicationDate": "2026-02-04",
-          "refereed": "nonPeerReviewed"
+          "refereed": "nonPeerReviewed",
+          "hostedBy": {
+            "key": "openaire____::55045bd2a65019fd8e6741a755395c8c",
+            "value": "Unknown Repository"
+          },
+          "collectedFrom": {
+            "key": "opendoar____::8b6dd7db9af49e67306feb59a8bdc52c",
+            "value": "Europe PubMed Central"
+          }
         }
       ],
+      "links": [],
+      "otherTitles": null,
       "isGreen": false,
       "isInDiamondJournal": false
     },
     {
       "authors": [
         {
+          "id": null,
           "fullName": "Junwei Wei",
           "name": null,
           "surname": null,
@@ -204,15 +208,23 @@
           "pid": null
         },
         {
+          "id": "orcid_______::5f9fd8e574deb98855358fe84466cb09",
           "fullName": "Yingjun Li",
           "name": null,
           "surname": null,
           "rank": 2,
-          "pid": null
+          "pid": {
+            "id": {
+              "scheme": "orcid",
+              "value": "0000-0002-8339-2104"
+            },
+            "provenance": null
+          }
         }
       ],
       "openAccessColor": "gold",
       "publiclyFunded": false,
+      "eoscIfGuidelines": null,
       "type": "publication",
       "language": {
         "code": "eng",
@@ -379,16 +391,110 @@
       "lastUpdateTimeStamp": null,
       "indicators": {
         "citationImpact": {
-          "citationCount": 83,
-          "influence": 3.1281742e-9,
-          "popularity": 5.492818e-8,
-          "impulse": 83,
+          "citationCount": 90,
+          "influence": 3.30734e-9,
+          "popularity": 5.5588355e-8,
+          "impulse": 90,
           "citationClass": "C4",
           "influenceClass": "C4",
           "impulseClass": "C3",
           "popularityClass": "C3"
         }
       },
+      "projects": null,
+      "organizations": [
+        {
+          "legalName": "Huazhong Agricultural University",
+          "acronym": "HZAU",
+          "id": "openorgs____::149947692962f382a75105d6aa07272e",
+          "pids": [
+            {
+              "scheme": "fundref",
+              "value": "501100007925"
+            },
+            {
+              "scheme": "ISNI",
+              "value": "0000000417904137"
+            },
+            {
+              "scheme": "ROR",
+              "value": "https://ror.org/023b72294"
+            },
+            {
+              "scheme": "mag_id",
+              "value": "204823248"
+            },
+            {
+              "scheme": "wikidata",
+              "value": "Q3429270"
+            },
+            {
+              "scheme": "GRID",
+              "value": "grid.35155.37"
+            },
+            {
+              "scheme": "orgref",
+              "value": "7782678"
+            },
+            {
+              "scheme": "PIC",
+              "value": "994540031"
+            }
+          ],
+          "countries": [
+            {
+              "code": "CN",
+              "label": "China (People's Republic of)"
+            }
+          ],
+          "websiteurl": "http://www.hzau.edu.cn/en/home/"
+        },
+        {
+          "legalName": "State Key Laboratory of Agricultural Microbiology",
+          "acronym": "State Key Laboratory of Agricultural Microbiology",
+          "id": "pending_org_::9ed56d24774f7ae34b2d9948257f02b8",
+          "pids": [
+            {
+              "scheme": "fundref",
+              "value": "501100011386"
+            },
+            {
+              "scheme": "ISNI",
+              "value": "0000000417555889"
+            },
+            {
+              "scheme": "ROR",
+              "value": "https://ror.org/003hwx626"
+            }
+          ],
+          "countries": [
+            {
+              "code": "CN",
+              "label": "China (People's Republic of)"
+            }
+          ],
+          "websiteurl": "https://hzaml.hzau.edu.cn"
+        }
+      ],
+      "communities": null,
+      "collectedFrom": [
+        {
+          "key": "driver______::bee53aa31dc2cbb538c10c2b65fa5824",
+          "value": "DOAJ"
+        },
+        {
+          "key": "openaire____::081b82f96300b6a6e3d282bad31cb6e2",
+          "value": "Crossref"
+        },
+        {
+          "key": "opendoar____::8b6dd7db9af49e67306feb59a8bdc52c",
+          "value": "Europe PubMed Central"
+        },
+        {
+          "key": "opendoar____::eda80a3d5b344bc40f3bc04f65b7a357",
+          "value": "PubMed Central"
+        }
+      ],
       "instances": [
         {
           "pids": [
@@ -398,12 +504,26 @@
             }
           ],
           "license": "CC BY",
+          "accessRight": {
+            "code": "c_abf2",
+            "label": "OPEN",
+            "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+            "openAccessRoute": "gold"
+          },
           "type": "Article",
           "urls": [
             "https://doi.org/10.1016/j.engmic.2023.100101"
           ],
           "publicationDate": "2023-12-01",
-          "refereed": "peerReviewed"
+          "refereed": "peerReviewed",
+          "hostedBy": {
+            "key": "doajarticles::9dc40c8ac3b9563f7e9018e89ca204c4",
+            "value": "Engineering Microbiology"
+          },
+          "collectedFrom": {
+            "key": "openaire____::081b82f96300b6a6e3d282bad31cb6e2",
+            "value": "Crossref"
+          }
         },
         {
           "pids": [
@@ -422,11 +542,25 @@
               "value": "10.1016/j.engmic.2023.100101"
             }
           ],
+          "accessRight": {
+            "code": "c_abf2",
+            "label": "OPEN",
+            "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+            "openAccessRoute": "gold"
+          },
           "type": "Article",
           "urls": [
             "https://pubmed.ncbi.nlm.nih.gov/39628916"
           ],
-          "refereed": "nonPeerReviewed"
+          "refereed": "nonPeerReviewed",
+          "hostedBy": {
+            "key": "doajarticles::9dc40c8ac3b9563f7e9018e89ca204c4",
+            "value": "Engineering Microbiology"
+          },
+          "collectedFrom": {
+            "key": "opendoar____::8b6dd7db9af49e67306feb59a8bdc52c",
+            "value": "Europe PubMed Central"
+          }
         },
         {
           "alternateIdentifiers": [
@@ -436,12 +570,26 @@
             }
           ],
           "license": "CC BY",
+          "accessRight": {
+            "code": "c_abf2",
+            "label": "OPEN",
+            "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+            "openAccessRoute": null
+          },
           "type": "Conference object",
           "urls": [
             "http://dx.doi.org/10.1016/j.engmic.2023.100101"
           ],
           "publicationDate": "2023-06-20",
-          "refereed": "nonPeerReviewed"
+          "refereed": "nonPeerReviewed",
+          "hostedBy": {
+            "key": "opendoar____::eda80a3d5b344bc40f3bc04f65b7a357",
+            "value": "PubMed Central"
+          },
+          "collectedFrom": {
+            "key": "opendoar____::eda80a3d5b344bc40f3bc04f65b7a357",
+            "value": "PubMed Central"
+          }
         },
         {
           "alternateIdentifiers": [
@@ -450,20 +598,38 @@
               "value": "10.1016/j.engmic.2023.100101"
             }
           ],
+          "license": "CC BY",
+          "accessRight": {
+            "code": "c_abf2",
+            "label": "OPEN",
+            "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+            "openAccessRoute": "gold"
+          },
           "type": "Article",
           "urls": [
             "https://doaj.org/article/0e4f17e2c3d742a080c9c2af1b74342b"
           ],
           "publicationDate": "2023-12-01",
-          "refereed": "nonPeerReviewed"
+          "refereed": "peerReviewed",
+          "hostedBy": {
+            "key": "doajarticles::9dc40c8ac3b9563f7e9018e89ca204c4",
+            "value": "Engineering Microbiology"
+          },
+          "collectedFrom": {
+            "key": "driver______::bee53aa31dc2cbb538c10c2b65fa5824",
+            "value": "DOAJ"
+          }
         }
       ],
+      "links": [],
+      "otherTitles": null,
       "isGreen": true,
       "isInDiamondJournal": false
     },
     {
       "authors": [
         {
+          "id": null,
           "fullName": "Chongzhi Gong",
           "name": "Chongzhi",
           "surname": "Gong",
@@ -471,6 +637,7 @@
           "pid": null
         },
         {
+          "id": null,
           "fullName": "Shengchan Huang",
           "name": "Shengchan",
           "surname": "Huang",
@@ -478,13 +645,21 @@
           "pid": null
         },
         {
+          "id": null,
           "fullName": "Rentao Song",
           "name": "Rentao",
           "surname": "Song",
           "rank": 3,
-          "pid": null
+          "pid": {
+            "id": {
+              "scheme": "orcid_pending",
+              "value": "0000-0003-1810-9875"
+            },
+            "provenance": null
+          }
         },
         {
+          "id": null,
           "fullName": "Weiwei Qi",
           "name": "Weiwei",
           "surname": "Qi",
@@ -500,6 +675,7 @@
       ],
       "openAccessColor": "hybrid",
       "publiclyFunded": false,
+      "eoscIfGuidelines": null,
       "type": "publication",
       "language": {
         "code": "und",
@@ -581,8 +757,8 @@
       "indicators": {
         "citationImpact": {
           "citationCount": 1,
-          "influence": 2.1931639e-9,
-          "popularity": 1.9668536e-9,
+          "influence": 2.1404771e-9,
+          "popularity": 1.8651798e-9,
           "impulse": 1,
           "citationClass": "C5",
           "influenceClass": "C5",
@@ -590,6 +766,177 @@
           "popularityClass": "C5"
         }
       },
+      "projects": null,
+      "organizations": [
+        {
+          "legalName": "China Agricultural University",
+          "acronym": "CAU",
+          "id": "openorgs____::5fb3dc7baf662c4bc6e2914e803e8143",
+          "pids": [
+            {
+              "scheme": "fundref",
+              "value": "501100003778"
+            },
+            {
+              "scheme": "GRID",
+              "value": "grid.22935.3f"
+            },
+            {
+              "scheme": "GRID",
+              "value": "grid.20561.30"
+            },
+            {
+              "scheme": "fundref",
+              "value": "501100002365"
+            },
+            {
+              "scheme": "wikidata",
+              "value": "Q257655"
+            },
+            {
+              "scheme": "mag_id",
+              "value": "101479585"
+            },
+            {
+              "scheme": "mag_id",
+              "value": "52158045"
+            },
+            {
+              "scheme": "orgref",
+              "value": "919315"
+            },
+            {
+              "scheme": "PIC",
+              "value": "995210010"
+            },
+            {
+              "scheme": "ISNI",
+              "value": "0000000405308290"
+            },
+            {
+              "scheme": "ROR",
+              "value": "https://ror.org/04v3ywz14"
+            },
+            {
+              "scheme": "PIC",
+              "value": "998347863"
+            }
+          ],
+          "countries": [
+            {
+              "code": "CN",
+              "label": "China (People's Republic of)"
+            }
+          ],
+          "websiteurl": "http://english.cau.edu.cn/"
+        },
+        {
+          "legalName": "New York University Shanghai",
+          "acronym": "New York University Shanghai",
+          "id": "openorgs____::d2641fd8959e6e51157880c612508837",
+          "pids": [
+            {
+              "scheme": "PIC",
+              "value": "983968389"
+            },
+            {
+              "scheme": "wikidata",
+              "value": "Q55708533"
+            },
+            {
+              "scheme": "mag_id",
+              "value": "98822032"
+            },
+            {
+              "scheme": "GRID",
+              "value": "grid.449457.f"
+            },
+            {
+              "scheme": "mag_id",
+              "value": "258800397"
+            },
+            {
+              "scheme": "wikidata",
+              "value": "Q13652966"
+            },
+            {
+              "scheme": "ROR",
+              "value": "https://ror.org/006teas31"
+            },
+            {
+              "scheme": "GRID",
+              "value": "grid.39436.3b"
+            },
+            {
+              "scheme": "fundref",
+              "value": "100008410"
+            },
+            {
+              "scheme": "ISNI",
+              "value": "0000000453760118"
+            },
+            {
+              "scheme": "fundref",
+              "value": "501100009002"
+            },
+            {
+              "scheme": "ISNI",
+              "value": "0000000123235732"
+            },
+            {
+              "scheme": "ROR",
+              "value": "https://ror.org/02vpsdb40"
+            },
+            {
+              "scheme": "ROR",
+              "value": "https://ror.org/0458v0v83"
+            },
+            {
+              "scheme": "wikidata",
+              "value": "Q1343386"
+            },
+            {
+              "scheme": "mag_id",
+              "value": "113940042"
+            },
+            {
+              "scheme": "orgref",
+              "value": "35517819"
+            }
+          ],
+          "countries": [
+            {
+              "code": "CN",
+              "label": "China (People's Republic of)"
+            }
+          ],
+          "websiteurl": "https://shanghai.nyu.edu/"
+        },
+        {
+          "legalName": "China Agricultural University",
+          "acronym": "China Agricultural University",
+          "id": "pending_org_::fbafee5f42d68f313002f0c476e1fd69",
+          "pids": null,
+          "countries": [
+            {
+              "code": "UNKNOWN",
+              "label": "Unknown"
+            }
+          ],
+          "websiteurl": null
+        }
+      ],
+      "communities": null,
+      "collectedFrom": [
+        {
+          "key": "openaire____::081b82f96300b6a6e3d282bad31cb6e2",
+          "value": "Crossref"
+        },
+        {
+          "key": "openaire____::8ac8380272269217cb09a928c8caa993",
+          "value": "UnpayWall"
+        }
+      ],
       "instances": [
         {
           "pids": [
@@ -599,12 +946,26 @@
             }
           ],
           "license": "CC BY",
+          "accessRight": {
+            "code": "c_abf2",
+            "label": "OPEN",
+            "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+            "openAccessRoute": "hybrid"
+          },
           "type": "Article",
           "urls": [
             "https://doi.org/10.21203/rs.3.rs-244759/v1"
           ],
           "publicationDate": "2021-02-19",
-          "refereed": "peerReviewed"
+          "refereed": "peerReviewed",
+          "hostedBy": {
+            "key": "openaire____::55045bd2a65019fd8e6741a755395c8c",
+            "value": "Unknown Repository"
+          },
+          "collectedFrom": {
+            "key": "openaire____::081b82f96300b6a6e3d282bad31cb6e2",
+            "value": "Crossref"
+          }
         },
         {
           "pids": [
@@ -614,13 +975,29 @@
             }
           ],
           "license": "CC BY",
+          "accessRight": {
+            "code": "c_abf2",
+            "label": "OPEN",
+            "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+            "openAccessRoute": "green"
+          },
           "type": "Article",
           "urls": [
             "https://www.researchsquare.com/article/rs-244759/v1.pdf?c=1613714721000"
           ],
-          "refereed": "nonPeerReviewed"
+          "refereed": "nonPeerReviewed",
+          "hostedBy": {
+            "key": "openaire____::55045bd2a65019fd8e6741a755395c8c",
+            "value": "Unknown Repository"
+          },
+          "collectedFrom": {
+            "key": "openaire____::8ac8380272269217cb09a928c8caa993",
+            "value": "UnpayWall"
+          }
         }
       ],
+      "links": [],
+      "otherTitles": null,
       "isGreen": false,
       "isInDiamondJournal": false
     }

@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-built in the Graph API's shape (/graph/v1/researchProducts), unlike the recorded openaire.json. Each case is one the normaliser has to survive; several were first met on the legacy endpoint and are kept because the data behind them is the same graph.",
+  "_comment": "Hand-built in the Graph API's shape (/graph/v3/research-products), unlike the recorded openaire.json. Each case is one the normaliser has to survive; several were first met on the legacy endpoint and are kept because the data behind them is the same graph.",
   "header": {
     "numFound": 8
   },
