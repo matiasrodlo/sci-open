@@ -69,7 +69,7 @@ describe('normalize — fields the old connector filled with the wrong thing', (
 
   it('reads the subject terms, which used to be an empty array', () => {
     expect(run(RECORDED).papers[0].topics.length).toBeGreaterThan(0);
-    expect(run(RECORDED).papers[0].topics).toContain('Gene Editing');
+    expect(run(RECORDED).papers[0].topics).toContain('0106 biological sciences');
   });
 
   it('does not repeat a subject term that differs only in case', () => {
@@ -146,7 +146,7 @@ describe('normalize — record shapes', () => {
   });
 
   it('reports the corpus-wide count', () => {
-    expect(totalHits(RECORDED)).toBe(17644);
+    expect(totalHits(RECORDED)).toBe(18786);
   });
 
   it('reports no count when the header carries none', () => {

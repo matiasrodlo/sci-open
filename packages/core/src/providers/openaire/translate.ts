@@ -11,9 +11,9 @@ import { cannotSend, dropsForGood, flatStatesWhole, flatTerms, renderExpression,
  * part of the provider cache key, and a key that left the year bounds out would
  * serve a 2022–2023 search from an unbounded one.
  *
- * These are the Graph API's names (`/graph/v1/researchProducts`), not the
+ * These are the Graph API's names (`/graph/v3/research-products`), not the
  * legacy search endpoint's: `search` for `keywords`, `pid` for `doi`,
- * `bestOpenAccessRightLabel` for `OA`, `*PublicationDate` for `*DateAccepted`.
+ * `accessRightLabel` for `OA`, `*PublicationDate` for `*DateAccepted`.
  * See `fetch.ts` for why the endpoint changed.
  */
 
@@ -34,15 +34,25 @@ export type OpenAireParams = {
    *
    * Not `search`, which would treat it as words and match every record that
    * mentions the prefix.
+   *
+   * Quoted, because version 3 reads `AND`, `OR`, `NOT` and parentheses here.
+   * Measured on 2026-12-25, `10.1061/(asce)me.1943-5479.0001063` matched
+   * nothing bare and its one record quoted — a miss, not an error, so nothing
+   * would have said so.
    */
   pid?: string;
   /**
-   * `researchProducts` also holds datasets, software and "other" results. The
+   * `research-products` also holds datasets, software and "other" results. The
    * legacy `/publications` endpoint held only these, so leaving this out would
    * widen what the provider returns rather than just where it asks.
    */
   type: 'publication';
-  bestOpenAccessRightLabel?: 'OPEN';
+  /**
+   * The quotes are part of the value: OpenAIRE answers HTTP 400 to one with a
+   * space and no quotes. Version 2 called this `bestOpenAccessRightLabel=OPEN`,
+   * and both matched 56,196 for `zebrafish` on 2026-12-25.
+   */
+  accessRightLabel?: '"Open Access"';
   fromPublicationDate?: string;
   toPublicationDate?: string;
   /**
@@ -54,7 +64,7 @@ export type OpenAireParams = {
 };
 
 export type TranslateOptions = {
-  /** OpenAIRE takes this as a request parameter, `bestOpenAccessRightLabel=OPEN`. */
+  /** OpenAIRE takes this as a request parameter, `accessRightLabel="Open Access"`. */
   openAccessOnly?: boolean;
 };
 
@@ -219,12 +229,12 @@ export function toParams(query: Query, options: TranslateOptions = {}): OpenAire
 
   const bounds = {
     type: 'publication' as const,
-    ...(options.openAccessOnly ? { bestOpenAccessRightLabel: 'OPEN' as const } : {}),
+    ...(options.openAccessOnly ? { accessRightLabel: '"Open Access"' as const } : {}),
     ...(from !== undefined ? { fromPublicationDate: `${from}-01-01` } : {}),
     ...(to !== undefined ? { toPublicationDate: `${to}-12-31` } : {})
   };
 
-  if (query.doi) return { pid: query.doi, ...bounds };
+  if (query.doi) return { pid: `"${query.doi.replace(/"/g, '')}"`, ...bounds };
 
   // Terms and phrases are sent as bare words, as they were to the legacy
   // endpoint. Quoting a phrase would be expressible here, but it would narrow

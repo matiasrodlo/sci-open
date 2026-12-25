@@ -5,7 +5,7 @@ import type { OpenAirePayload } from './fetch';
 /**
  * OpenAIRE Graph API payload -> Paper[]. Pure, and isolated per record.
  *
- * A research product from `/graph/v1/researchProducts` is plain JSON: values
+ * A research product from `/graph/v3/research-products` is plain JSON: values
  * are bare strings, lists are always lists, and nothing is wrapped in the
  * `{ $: … }` / `@attr` shape the legacy search endpoint used. What remains
  * awkward is below — optional fields arrive as `null` rather than absent, and

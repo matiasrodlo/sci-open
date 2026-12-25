@@ -26,7 +26,7 @@ handful of records each — they exist to pin field mapping, not to be a corpus.
 | `europepmc.json` | Europe PMC | `resultType=core` |
 | `ncbi-esearch.json` | PubMed | The id list. Recorded, but no suite reads it — `esearch` returns ids and the normaliser is only given the `efetch` payload. Kept so a re-record produces both halves of the two-step call. |
 | `ncbi-efetch.xml` | PubMed | Abstract XML for those ids |
-| `openaire.json` | OpenAIRE | Graph API, `/graph/v1/researchProducts`. Re-recorded 2026-09-25 when the provider moved off the legacy search endpoint, whose ~200 KB records meant this file held one |
+| `openaire.json` | OpenAIRE | Graph API, `/graph/v3/research-products`. Re-recorded 2026-12-25 when version 1 was shut down |
 | `plos.json` | PLOS | Solr response |
 
 CORE is missing because it needs an API key; set `CORE_API_KEY` and re-record
